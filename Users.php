@@ -1,2 +1,28 @@
 <?php
-require 'auth/table.php';
+require 'class_object/Users.php';
+require 'auth/view.php';
+class MyView extends Controller{
+    function __construct($MyId){
+        parent::__construct($MyId, Users::getKeysObject());
+    }
+    function callForm($title, $button, $idModel = 'createModel', $index = null, $myObject = null){
+        $action = 'SettingUsersCreatePost.php';
+        include('all_modal/modal_setting_users_table.php');
+    }
+    function getView(){
+        if(isset($this->getObj()['Users']))
+            foreach (array_reverse(Users::fromArray($this->getObj()['Users'])) as $index => $myObject) {
+                echo <<<HTML
+                    <tr>
+                        <td>{$this->getCount()}</td>
+                        <td>{$myObject->getName()}</td>
+                        <td>***************</td>
+                        <td>***************</td>
+                        <td>
+                    HTML;
+                include 'pis_of_page/button_edit.php';
+            }
+        echo '</tbody></table></div>';
+    }
+}
+require 'auth/init.php';

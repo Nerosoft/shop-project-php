@@ -5,15 +5,15 @@ echo<<<HTML
         $(document).ready(function(){
             new DataTable('#{$id}',{
                 "oLanguage": {
-                    "sSearch": "{$this->getSsearch()}",
-                    "sEmptyTable":  "{$this->getZeroRecords()}"
+                    "sSearch": "{$this->Table['Ssearch']}",
+                    "sEmptyTable":  "{$this->Table['ZeroRecords']}"
                 },
                 "language": {
-                    "lengthMenu": "_MENU_ " + "{$this->getLengthMenu()}",
-                    "info":  "{$this->getInfo()}" + " _MAX_",
-                    "zeroRecords":  "{$this->getZeroRecords()}",
-                    "infoEmpty": "{$this->getInfoEmpty()}",
-                    "infoFiltered": "{$this->getInfoFiltered()}" + " _END_ --- _TOTAL_"
+                    "lengthMenu": "_MENU_ " + "{$this->Table['LengthMenu']}",
+                    "info":  "{$this->Table['Info']}" + " _MAX_",
+                    "zeroRecords":  "{$this->Table['ZeroRecords']}",
+                    "infoEmpty": "{$this->Table['InfoEmpty']}",
+                    "infoFiltered": "{$this->Table['InfoFiltered']}" + " _END_ --- _TOTAL_"
                 },
                 pageLength : 10,
                 lengthMenu: [[10, 20, -1], [10, 20, 'All']],

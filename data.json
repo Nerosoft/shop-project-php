@@ -3,6 +3,15 @@
         "AllNamesLanguage": "arabic",
         "Style": "default",
         "english": {
+            "Table": {
+                "MYTITLE": "info table",
+                "Ssearch": "Quick Search:",
+                "InfoEmpty": "No records available",
+                "ZeroRecords": "No Data Found",
+                "Info": "Total",
+                "LengthMenu": "records per page",
+                "InfoFiltered": "Showing"
+            },
             "direction": {
                 "dir": "ltr",
                 "MYTITLE": "Direction"
@@ -86,7 +95,7 @@
                 "dark": "dark",
                 "pink": "pink",
                 "cosmic": "cosmic",
-                "blue": "blue"
+                "blue": "اللون الازرق"
             },
             "Product": {
                 "Offcanvas": "Menu",
@@ -951,6 +960,15 @@
             "direction": {
                 "dir": "rtl",
                 "MYTITLE": "اتجاه الصفحة"
+            },
+            "Table": {
+                "MYTITLE": "بيانات الجداول",
+                "Ssearch": "ابحث من هنا:",
+                "InfoEmpty": "لا يوجد مجموع",
+                "ZeroRecords": "لم يتم العثور علي البيانات",
+                "Info": "المجموع",
+                "LengthMenu": "تغير عدد العرض:",
+                "InfoFiltered": "عدد الصفح"
             },
             "Site": {
                 "LookTable": "نقدم لكم مجموعة مختارة بعناية من المنتجات التي تجمع بين الجودة والاناقة والقيمة.",
@@ -1848,6 +1866,15 @@
                 "dir": "ltr",
                 "MYTITLE": "Direction"
             },
+            "Table": {
+                "MYTITLE": "info table",
+                "Ssearch": "Quick Search:",
+                "InfoEmpty": "No records available",
+                "ZeroRecords": "No Data Found",
+                "Info": "Total",
+                "LengthMenu": "records per page",
+                "InfoFiltered": "Showing"
+            },
             "Site": {
                 "LookTable": "Please take a look through our table",
                 "TrendsTable": "Delivery Marketing Trends table",
@@ -1923,11 +1950,11 @@
                 "Design": "Design : Nero-Soft"
             },
             "Style": {
-                "default": "اللون الافتراضي",
+                "default": "default",
                 "dark": "dark",
                 "pink": "pink",
                 "cosmic": "cosmic",
-                "blue": "blue"
+                "blue": "اللون الازرق"
             },
             "Product": {
                 "Offcanvas": "Menu",
@@ -2767,7 +2794,16 @@
         "arabic": {
             "direction": {
                 "dir": "rtl",
-                "MYTITLE": "اتجاه الصفحة"
+                "MYTITLE": "Direction"
+            },
+            "Table": {
+                "MYTITLE": "بيانات الجداول",
+                "Ssearch": "ابحث من هنا:",
+                "InfoEmpty": "لا يوجد مجموع",
+                "ZeroRecords": "لم يتم العثور علي البيانات",
+                "Info": "المجموع",
+                "LengthMenu": "تغير عدد العرض:",
+                "InfoFiltered": "عدد الصفح"
             },
             "Site": {
                 "LookTable": "نقدم لكم مجموعة مختارة بعناية من المنتجات التي تجمع بين الجودة والاناقة والقيمة.",

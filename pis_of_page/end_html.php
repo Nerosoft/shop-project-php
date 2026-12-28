@@ -37,6 +37,7 @@
                     $(idModal).find('.flexCheck')[0].setCustomValidity('');
                 else
                     el.setCustomValidity(error);
+                
                 if(idModal === '#lang_modal'){
                     $(idModal).find('#allbranchbox').empty();
                     allKeyBranch = JSON.parse('<?php echo json_encode($this->getBranchLanguage())?>');
@@ -60,12 +61,13 @@
                             <div class="col-lg-auto pt-2">
                                 <div class="form-group">
                                     <input onchange="optionBranch()" name="choices"  class="all_branch2 form-check-input branch-check" type="checkbox">
-                                    <label class="form-check-label"><?php echo $this->getAllBranches()?></label>
+                                    <label class="form-check-label"><?php echo $this->getUrlName2()!== "Login" && $this->getUrlName2()!== "Register"? $this->getAllBranches():""?></label>
                                 </div>
                             </div>
                         `);
                     }
-                }else if(idModal === '#style_modal' && $(idModal).find('#allbranchbox').hasClass('hidden_style'))
+                }
+                else if(idModal === '#style_modal' && $(idModal).find('#allbranchbox').hasClass('hidden_style'))
                     $(idModal).find('#allbranchbox').removeClass('hidden_style');
             }
             $('#lang_modal,#style_modal,#branch_modal,#branch_modal2').find('#click_button').on('click', function(){
@@ -82,19 +84,19 @@
 
 <div style="position: fixed; top: 0; right: 10px; z-index: 9999; max-height: 90vh; overflow-y: auto;">
     <?php
-            echo<<<HTML
-                <div id="toastId" class="toast text-bg-{$this->getType()} mt-2">
-                    <script>
-                        (new bootstrap.Toast($('#toastId').on("hidden.bs.toast", function () {
-                        $(this).remove();
-                        }), { delay: 9000 })).show();
-                    </script>
-                    <div class="tost-message">
-                        <div class="toast-body">{$this->getMessage()}</div>
-                        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
-                    </div>
+        echo<<<HTML
+            <div id="toastId" class="toast text-bg-{$this->getMyMessageType()} mt-2">
+                <script>
+                    (new bootstrap.Toast($('#toastId').on("hidden.bs.toast", function () {
+                    $(this).remove();
+                    }), { delay: 9000 })).show();
+                </script>
+                <div class="tost-message">
+                    <div class="toast-body">{$this->getMyMessageServer()}</div>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="toast"></button>
                 </div>
-            HTML;
+            </div>
+        HTML;
     ?>
 </div>
 

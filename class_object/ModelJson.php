@@ -1,23 +1,31 @@
 <?php
 session_start();
-include 'interface/InterfaceDataView.php';
-abstract class ModelJson implements InterfaceDataView{
+//make short condition for createModel and editModal
+//make check box select branch inside language style form
+//make id inside construct
+//make message inside show message fun
+//make fun save modal and call show message delete inside function
+//delete table form json and setup project
+//design design
+class ModelJson{
     private $File;
     private $IdPage;
     public $Language;
-    protected $count = 1;
     public $MyIdDb;
-    public $myMenuApp;
-    private $keysTable;
     public $keyId;
-    private $MessageServer;
-    private $MessageType;
-    private $StyleFile;
     public $keysInput;
-    private $direction;
-    function getDirection(){
-        return $this->direction;
+    public $View;
+    public $Table;
+    function getButtonModelCreate(){
+        return $this->getModelPage()['ButtonModelCreate'];
     }
+    function getScreenModelCreate(){
+        return $this->getModelPage()['ScreenModelCreate'];
+    }
+    function getButtonModelAdd(){
+        return $this->getModelPage()['ButtonModelAdd'];
+    }
+
     function getSelectLang(){
         return $this->getModelPage()['LanguageSelect'];
     }
@@ -101,10 +109,10 @@ abstract class ModelJson implements InterfaceDataView{
         unset($keys['direction'], $keys['AllNamesLanguage'], $keys['Style'], $keys['MyFlexTables'], $keys['Login'], $keys['Register']);
         return array_keys($keys);
     }
-    function __construct($idPage = null, $pram1 = null){
+    function __construct($keyPost = null){
         //receve message from constractor felexbalty change key message for all action
         $this->File = json_decode(file_get_contents('data.json'), true);
-        $this->IdPage = $idPage??($_GET['id']??null);
+        $this->IdPage = $keyPost??($_GET['id']??ModelJson::getFileName());
         // $this->MyIdDb = (isset($_SESSION['userId'])?$_SESSION['userId']:(isset($_COOKIE['branchId']) && isset($this->getFile()[$_COOKIE['branchId']])?$_COOKIE['branchId']:'admin'));
         $this->MyIdDb = (isset($_SESSION['userId'])?$_SESSION['userId']:($_SERVER["REQUEST_METHOD"] === "GET" && isset($_GET['id']) && isset($this->getFile()[$_GET['id']])?$_GET['id']:(isset($_COOKIE['branchId']) && isset($this->getFile()[$_COOKIE['branchId']])?$_COOKIE['branchId']:'admin')));
         $this->Language = !isset($_SESSION['userId']) && isset($_COOKIE[$this->getId().'AllNamesLanguage']) && isset($this->getObj()[$_COOKIE[$this->getId().'AllNamesLanguage']])?$_COOKIE[$this->getId().'AllNamesLanguage']:$this->getObj()['AllNamesLanguage'];
@@ -223,48 +231,147 @@ abstract class ModelJson implements InterfaceDataView{
             $_SESSION['error'] = $this->getModel2()[isset($_SESSION['userId'])?'Home':'Login']['ErrorServerMessage'];
             header('Location:'.(isset($_SESSION['userId'])?'Home':'Login'));
             exit;
-        }else if($_SERVER["REQUEST_METHOD"] === "GET"){
-            $this->direction = $this->getModel2()['direction']['dir'];
-            $this->MessageServer = $_SESSION['error']??($_SESSION['message']??$this->getModelPage()['LoadMessage']);
-            $this->MessageType = isset($_SESSION['error'])?'danger':'success';
-            $this->StyleFile = isset($_COOKIE[$this->getId().'Style']) && !isset($_SESSION['userId'])?$_COOKIE[$this->getId().'Style']:$this->getObj()['Style'];
-            if(isset($_SESSION['message']) || isset($_SESSION['error']))
-                unset($_SESSION['message'], $_SESSION['error']);
-            else if(!isset($_SESSION['userId']) && isset($_GET['id']))
-                setcookie('branchId', $_GET['id'], time()+2628000);
-            echo<<<HTML
-            <html lang="en" dir="{$this->getDirection()}">
-            <head>
-                <meta charset="UTF-8">
-                <meta name="viewport" content="width=device-width, initial-scale=1.0">
-                <title>{$this->getTitle()}</title>
-                <link href="./asset/css/style.css" rel="stylesheet">
-                <link href="./asset/lib/bootstrap.min.css" rel="stylesheet">
-                <script src="./asset/lib/jquery.min.js" type="text/javascript"></script>
-                <script src="./asset/lib/bootstrap.bundle.min.js" type="text/javascript"></script>
-                <script src="./asset/js/script.js" type="text/javascript" defer></script>
-                <link href="./asset/css/{$this->getStyleFile()}.css" rel="stylesheet">
-                <link rel="stylesheet" href="./asset/css/font-awesome.min.css">
-            HTML;
-        }//$_SERVER["REQUEST_METHOD"] === "POST" && important
-        else if(ModelJson::getFileName() !== 'LoginForgetPasswordPost' && ModelJson::getFileName() !== 'LoginPost' && ModelJson::getFileName() !== 'SystemLangEditPost'){
-            // 'BranchCreatePost'  'ChangeLanguageCreatePost'  'HomeCreatePost'  'SetupProject'  'RegisterPost' 
-            $this->keyId = ModelJson::getFileName() === 'BranchCreatePost' ||
-            ModelJson::getFileName() === 'ChangeLanguageCreatePost' ||
-            ModelJson::getFileName() === 'HomeCreatePost'||
-            ModelJson::getFileName() === 'RegisterPost'||
-            ModelJson::getFileName() === 'RegisterPost'?ModelJson::getRandomKey():($_POST['id']??ModelJson::getRandomKey());
         }
-        $this->keysTable = $pram1;
-    }
-    function initMenuSettingLang(){
-        $this->myMenuApp = array();
-        foreach ($this->getModel2()['AllNamesLanguage'] as $key => $value){
-            $this->myMenuApp[$key] = array($value);
-            foreach (array_keys($this->getModel2()) as $key2 => $table) 
-                $this->myMenuApp[$key][$table] = $this?->getModel2()[$table]['MYTITLE']??$this->getModelPage()[$table];
+        else if($_SERVER["REQUEST_METHOD"] === "POST"){
+            if($_SERVER["REQUEST_METHOD"] === "POST" && ModelJson::getFileName() !== 'LoginForgetPasswordPost' && 
+                ModelJson::getFileName() !== 'LoginPost' &&
+                ModelJson::getFileName() !== 'SystemLangEditPost')
+                // 'BranchCreatePost'  'ChangeLanguageCreatePost'  'HomeCreatePost'  'SetupProject'  'RegisterPost' 
+                $this->keyId = ModelJson::getFileName() === 'BranchCreatePost' ||
+                ModelJson::getFileName() === 'ChangeLanguageCreatePost' ||
+                ModelJson::getFileName() === 'HomeCreatePost'||
+                ModelJson::getFileName() === 'RegisterPost'||
+                ModelJson::getFileName() === 'RegisterPost'?ModelJson::getRandomKey():($_POST['id']??ModelJson::getRandomKey());
+           
+
+            if(ModelJson::getFileName()==='LoginForgetPasswordPost' ||
+                ModelJson::getFileName() === 'LoginPost' ||
+                ModelJson::getFileName() === 'RegisterPost' ||
+                ModelJson::getFileName() === 'SetupProject')
+                $this->initErrorsEmailPassword3();
+
+            else if(ModelJson::getFileName()==='SystemLangEditPost' && isset($_POST['choices']) && count($this->getModel2()['AllNamesLanguage']) === 1||
+                ModelJson::getFileName()!=='SystemLangEditPost' && isset($_POST['choices']) && is_array($_POST['choices']) && isset($_POST['choices'][$this->getId()])|| 
+                ModelJson::getFileName()!=='SystemLangEditPost' && isset($_POST['choices']) && count($this->getBranch()) === 1)
+                $this->showError($this->getModelPage()['BranchInv']);       
+            //valid id first
+            else if( ModelJson::getFileName()!=='SystemLangEditPost' && ModelJson::getFileName()!=='BranchCreatePost' && ModelJson::getFileName()!=='FlexTablesCreatePost' && ModelJson::getFileName()!=='HomeCreatePost' && ModelJson::getFileName()!=='ChangeLanguageCreatePost' && ModelJson::getFileName()!=='SettingUsersCreatePost' && ModelJson::getFileName()!=='ProductCreatePost' && !isset($_POST['id']) ||
+                ModelJson::getFileName()!=='SystemLangEditPost' && ModelJson::getFileName()!=='BranchCreatePost' && ModelJson::getFileName()!=='FlexTablesCreatePost' && ModelJson::getFileName()!=='HomeCreatePost' && ModelJson::getFileName()!=='ChangeLanguageCreatePost' &&  ModelJson::getFileName()!=='SettingUsersCreatePost' && ModelJson::getFileName()!=='ProductCreatePost' && $_POST['id'] === '')
+                $this->showError($this->getModelPage()['IdIsReq']);
+            else if(
+                isset($_POST['choices']) && ModelJson::getFileName() === 'HomeCreatePost' && is_null($this->validName())||
+                isset($_POST['choices']) && ModelJson::getFileName() === 'HomeEditPost' && is_null($this->validName())||
+                isset($_POST['choices']) && ModelJson::getFileName() === 'HomeDeletePost'||
+                isset($_POST['choices']) && ModelJson::getFileName() === 'FlexTablesCreatePost' && is_null($this->initErrorFlexTable2())||
+                isset($_POST['choices']) && ModelJson::getFileName() === 'ProductCreatePost' && is_null($this->validProductInput())||
+                isset($_POST['choices']) && ModelJson::getFileName() === 'SettingUsersCreatePost' && is_null($this->initErrorsEmailPassword3())||
+                //product and uesrs and flextable
+                isset($_POST['choices']) && ModelJson::getFileName() === 'SettingUsersDeletePost'||
+                isset($_POST['choices']) && ModelJson::getFileName() === 'ChangeLanguagePost'||
+                isset($_POST['choices']) && ModelJson::getFileName() === 'ChangeLanguageDeletePost'||
+                isset($_POST['choices']) && ModelJson::getFileName() === 'ChangeLanguageEditPost' && is_null($this->validLanguageInput())||
+                isset($_POST['choices']) && ModelJson::getFileName() === 'ChangeLanguageCreatePost' && is_null($this->validLanguageInput())){
+                $myFile = $this->getFile();
+                foreach (is_array($_POST['choices'])?array(...$_POST['choices'], $this->getId()=>$this->getId()):$this->getBranch() as $key => $value)
+                    //make test id branch if user select choices option
+                    if(is_array($_POST['choices']) && !isset($this->getBranch()[$key]))
+                        $this->showError($this->getModelPage()['BranchInv']);
+                    
+
+                    else if(isset($_POST['id']) && ModelJson::getFileName() === 'FlexTablesCreatePost' && !isset($myFile[$key][$this->getUrlName2()][$_POST['id']]) ||
+                        !isset($_POST['id']) && ModelJson::getFileName() === 'FlexTablesCreatePost' && !isset($myFile[$key][$myFile[$key]['AllNamesLanguage']][$this->getUrlName2()]) ||
+                        
+                        ModelJson::getFileName() === 'ChangeLanguageEditPost' && !isset($myFile[$key][$myFile[$key]['AllNamesLanguage']][$this->getUrlName2() === 'MyStyle'?'Style':'AllNamesLanguage'][$_POST['id']]) ||
+                        ModelJson::getFileName() === 'ChangeLanguagePost' && !isset($myFile[$key][$myFile[$key]['AllNamesLanguage']][$_POST['state']][$_POST['id']]) ||
+                        ModelJson::getFileName() === 'HomeCreatePost' && isset($_POST['selectedLanguage']) && $_POST['selectedLanguage'] && !isset($myFile[$key][$myFile[$key]['AllNamesLanguage']]['AllNamesLanguage'][$_POST['selectedLanguage']]) ||
+                        ModelJson::getFileName() === 'ChangeLanguageDeletePost' && !isset($myFile[$key][$_POST['id']]) ||
+                        ModelJson::getFileName() === 'ChangeLanguageDeletePost' && $_POST['id'] === 'english' ||
+                        ModelJson::getFileName() === 'ChangeLanguageDeletePost' && $_POST['id'] === 'arabic' ||
+                        ModelJson::getFileName() === 'HomeEditPost' && !isset($myFile[$key][$myFile[$key]['AllNamesLanguage']][$_POST['id']]) ||
+                        ModelJson::getFileName() === 'HomeDeletePost' && !isset($myFile[$key][$myFile[$key]['AllNamesLanguage']][$_POST['id']]) ||
+                    
+                    ModelJson::getFileName() === 'ProductDeletePost' && !isset($myFile[$key][$this->getUrlName2()][$_POST['id']])||
+                    //valid users and flex table getUrlName2
+                    ModelJson::getFileName() === 'SettingUsersDeletePost' && !isset($myFile[$key][$this->getUrlName2()][$_POST['id']]) ||
+                    //ignore create validation account and product
+                    isset($_POST['id']) && ModelJson::getFileName() === 'ProductCreatePost' && !isset($myFile[$key][$this->getUrlName2()][$_POST['id']])||
+                    isset($_POST['id']) && ModelJson::getFileName() === 'SettingUsersCreatePost' && !isset($myFile[$key][$this->getUrlName2()][$_POST['id']]))
+                        $this->showError($this->getModelPage()['IdIsInv']);
+                    else if(ModelJson::getFileName() === 'ChangeLanguageDeletePost')
+                        $myFile[$key] = $this->deleteLanguage($myFile[$key]);
+                    else if(ModelJson::getFileName() === 'ChangeLanguageEditPost')
+                        $myFile[$key] = $this->saveNameLanguage($myFile[$key][$myFile[$key]['AllNamesLanguage']]['AllNamesLanguage'], $this->getBackPage() === 'MyStyle'?'Style':'AllNamesLanguage', $myFile[$key]);
+                    else if(ModelJson::getFileName() === 'ChangeLanguagePost')
+                        $myFile[$key] = $this->changeLangStylePost($myFile[$key]);
+                    else if(ModelJson::getFileName() === 'FlexTablesCreatePost')
+                        $myFile[$key] = $this->saveFlexTable($myFile[$key], $myFile[$key][$myFile[$key]['AllNamesLanguage']][$this->getUrlName2()]['ErrorsMessageReq'], $key);
+                    else if(ModelJson::getFileName() === 'HomeCreatePost')
+                        $myFile[$key] = $this->saveFelxTable($myFile[$key][$myFile[$key]['AllNamesLanguage']]['AllNamesLanguage'], $myFile[$key]);
+                    else if(ModelJson::getFileName() === 'HomeDeletePost')
+                        $myFile[$key] = $this->deleteHome($myFile[$key], $key);
+                    else if(ModelJson::getFileName() === 'ChangeLanguageCreatePost'){
+                        $myLanguage = $this->getObj()[$_POST['selectedLanguage']];
+                        if(isset($myLanguage['MyFlexTables']))
+                            foreach ($myLanguage['MyFlexTables'] as $keyFlexTable => $value)
+                                unset($myLanguage[$keyFlexTable]);
+                        $myFile[$key] = $this->saveNameLanguage($myFile[$key][$myFile[$key]['AllNamesLanguage']]['AllNamesLanguage'], 'AllNamesLanguage', $myFile[$key]);
+                        $lang = $myLanguage;
+                        //reset all name language 
+                        $lang['AllNamesLanguage'] = $myFile[$key][$myFile[$key]['AllNamesLanguage']]['AllNamesLanguage'];
+                        //check if exist flex table inside branch
+                        if(isset($myFile[$key][$myFile[$key]['AllNamesLanguage']]['MyFlexTables'])){
+                            $lang['MyFlexTables'] = $myFile[$key][$myFile[$key]['AllNamesLanguage']]['MyFlexTables'];
+                            foreach ($lang['MyFlexTables'] as $keyFlex => $value)
+                                $lang[$keyFlex] = $myFile[$key][$myFile[$key]['AllNamesLanguage']][$keyFlex];
+                        }
+                        //add lang inside branch
+                        $myFile[$key][$this->keyId] = $lang;
+                    }else if(ModelJson::getFileName() === 'ProductCreatePost')
+                        $myFile[$key] = $this->saveProduct($myFile[$key], $key);
+                    else if(ModelJson::getFileName() === 'SettingUsersCreatePost')
+                        $myFile[$key] = $this->initErrorsKeyPassword2($myFile[$key]);
+                    else if(ModelJson::getFileName() === 'HomeEditPost')
+                        $myFile[$key] = $this->editHome($myFile[$key], $myFile[$key][$myFile[$key]['AllNamesLanguage']]['AllNamesLanguage']);
+                    else if(ModelJson::getFileName() === 'SettingUsersDeletePost'){
+                        if($this->getUrlName2() !== 'Users')
+                            //delete image for product
+                            array_map('unlink', glob('asset/product/'.$key.'/'.$this->keyId.'.*'));
+                        $myFile[$key] = $this->deleteItem($myFile[$key]);
+                    }
+                $this->saveFile($myFile);
+            }else if(
+                ModelJson::getFileName() === 'ChangeLanguagePost' && !isset($this->getModel2()[$_POST['state']][$_POST['id']])||
+                ModelJson::getFileName() === 'BranchChangePost' && !isset($this->getBranch()[$_POST['id']])||
+                ModelJson::getFileName() === 'BranchDeletePost' && $_POST['id'] === $this->getFixedId()||
+                ModelJson::getFileName() === 'BranchDeletePost' && $_POST['id'] === $this->getId()||
+                //check lang name = english (system) and = (select language)
+                ModelJson::getFileName() === 'ChangeLanguageDeletePost' && $_POST['id'] === $this->getLanguage()||
+                ModelJson::getFileName() === 'ChangeLanguageDeletePost' && $_POST['id'] === 'english'||
+                ModelJson::getFileName() === 'ChangeLanguageDeletePost' && $_POST['id'] === 'arabic'||
+
+                ModelJson::getFileName() === 'ChangeLangPost' && $_POST['state'] !== 'branch' && $_POST['state'] !== 'branch2' && !isset($this->getModel2()[$_POST['state']][$_POST['id']])||
+                ModelJson::getFileName() === 'ChangeLangPost' && $_POST['state'] === 'branch' && !isset($this->getBranch()[$_POST['id']])||
+                ModelJson::getFileName() === 'ChangeLangPost' && $_POST['state'] === 'branch2' && !isset($this->getFile()[$_POST['id']])||
+                
+                ModelJson::getFileName() === 'SettingUsersDeletePost' && !isset($this->getObj()[$this->getUrlName2()][$_POST['id']]) ||
+                ModelJson::getFileName() === 'ChangeLanguageEditPost' && !isset($this->getModel2()[$this->getUrlName2() === 'MyStyle'?'Style':'AllNamesLanguage'][$_POST['id']])||
+                //work getUrlName2 for validation (change delete edit branch, lang home)
+                isset($_POST['id']) && $this->getUrlName2() === 'Home' && ModelJson::getFileName() !== 'BranchChangePost' && ModelJson::getFileName() !== 'ChangeLanguagePost' && !isset($this->getModel2()['MyFlexTables'][$_POST['id']])||
+                isset($_POST['id']) && $this->getUrlName2() === 'Branches' && ModelJson::getFileName() !== 'BranchChangePost' && ModelJson::getFileName() !== 'ChangeLanguagePost' && !isset($this->getBranch()[$_POST['id']])||
+                isset($_POST['id']) && $this->getUrlName2() === 'ChangeLanguage' && ModelJson::getFileName() !== 'BranchChangePost' && ModelJson::getFileName() !== 'ChangeLanguagePost' && !isset($this->getModel2()['AllNamesLanguage'][$_POST['id']])||
+                isset($_POST['id']) && ModelJson::getFileName() === 'SettingUsersCreatePost' && !isset($this->getObj()['Users'][$_POST['id']])||
+                isset($_POST['id']) && ModelJson::getFileName() === 'ProductCreatePost' && !isset($this->getObj()['Product'][$_POST['id']])||
+                isset($_POST['id']) && ModelJson::getFileName() === 'FlexTablesCreatePost' && !isset($this->getObj()[$this->getUrlName2()][$_POST['id']]))
+                $this->showError($this->getModelPage()['IdIsInv']);
+            
+            else if(ModelJson::getFileName() === 'ChangeLanguageEditPost' || ModelJson::getFileName() === 'ChangeLanguageCreatePost')
+                $this->validLanguageInput();
+            else if(ModelJson::getFileName() === 'HomeCreatePost' || ModelJson::getFileName() === 'HomeEditPost')
+                $this->validName();   
+            else if(ModelJson::getFileName() === 'BranchEditPost' || ModelJson::getFileName() === 'BranchCreatePost')
+                $this->initErrorBranch2();
+
         }
-        $this->myMenuApp['Logout'] = $this->getModelPage()['Logout'];
     }
     function makePost(){
         if(ModelJson::getFileName()==='LoginForgetPasswordPost' || ModelJson::getFileName()==='LoginPost' || 
@@ -274,7 +381,9 @@ abstract class ModelJson implements InterfaceDataView{
             if(ModelJson::getFileName() !== 'SetupProject')
                 $this->loginAdmin();
             $this->showMessage('Home');
-        }else if(ModelJson::getFileName()==='SystemLangEditPost' && isset($_POST['choices']) && count($this->getModel2()['AllNamesLanguage']) === 1||
+        }
+        
+        else if(ModelJson::getFileName()==='SystemLangEditPost' && isset($_POST['choices']) && count($this->getModel2()['AllNamesLanguage']) === 1||
         ModelJson::getFileName()!=='SystemLangEditPost' && isset($_POST['choices']) && is_array($_POST['choices']) && isset($_POST['choices'][$this->getId()])|| 
         ModelJson::getFileName()!=='SystemLangEditPost' && isset($_POST['choices']) && count($this->getBranch()) === 1)
             $this->showError($this->getModelPage()['BranchInv']);       
@@ -411,75 +520,8 @@ abstract class ModelJson implements InterfaceDataView{
         }
         else if(ModelJson::getFileName() === 'BranchEditPost' || ModelJson::getFileName() === 'BranchCreatePost')
             $this->initErrorBranch2();
-        $this->getView();
     }
-    function loginRegister(){
-        echo<<<HTML
-            <link href="./asset/css/login_register.css" rel="stylesheet"></head><body>
-            <div class="container">
-                <div id="createModel" class="register">
-                    <h4>
-        HTML;
-        include 'pis_of_page/button_langstylebranch.php';
-        echo<<<HTML
-                        <a href="./site" class="navbar-brand fa fa-truck fa-2x pointer icon_modal"></a>
-                    </h4>
-                        <h4>{$this->getTitleForm()}</h4>
-                    <form method='POST' action="{$this->getkeysTable()}">
-        HTML;
-        $this->initTable('all_modal/login_register_input.php', 'pis_of_page/buttons.php');
-    }
-    function setupMenu($cont){
-        foreach (array_keys($this->getModel2()) as $key2 => $table)
-            if(ModelJson::getFileName() === 'Site' && $table === 'Site' && isset($this->getModel2()['MyFlexTables']))
-                foreach ($this->getModel2()['MyFlexTables'] as $key => $value)
-                    $this->myMenuApp[$key] = $value;
-            else if(isset($_SESSION['userId']) && ModelJson::getFileName() !== 'ChangeLanguage' && ModelJson::getFileName() !== 'SystemLang' && $table === 'MyFlexTables' && isset($this->getModel2()['MyFlexTables']))
-                $this->myMenuApp['MyFlexTables'] = array($this->getModelPage()['MyFlexTables'], ...$this->getModel2()['MyFlexTables']);
-            else if(isset($_SESSION['userId']) && $table === 'Home'||
-                isset($_SESSION['userId']) && $table === 'SystemLang'||
-                ModelJson::getFileName() !== 'Site' && $table === 'Site'||
-                ModelJson::getFileName() === 'SystemLang' && $table === 'ChangeLanguage'||
-                ModelJson::getFileName() === 'ChangeLanguage' && $table === 'ChangeLanguage'||
-                
-                !isset($_SESSION['userId']) && $table === 'Login'||
-                !isset($_SESSION['userId']) && $table === 'Register'||
-
-                isset($_SESSION['userId']) && 
-                ModelJson::getFileName() !== 'ChangeLanguage' && 
-                ModelJson::getFileName() !== 'SystemLang'&&
-                !isset($this->getModel2()['MyFlexTables'][$table])&&
-                $table !== 'Style' && 
-                $table !== 'MyFlexTables' && 
-                $table !== 'direction' && 
-                $table !== 'Login' && 
-                $table !== 'Register' && 
-                $table !== 'ChangeLanguage' && 
-                $table !== 'AllNamesLanguage')
-                $this->myMenuApp[$table] = $this->getModel2()[$table]['MYTITLE'];
-        if(isset($_SESSION['userId']))
-            $this->myMenuApp['Logout'] = $this->getModelPage()['Logout'];
-        echo'<link href="./asset/lib/dataTables.bootstrap5.css" rel="stylesheet">'
-        .($this->getDirection() === 'rtl'?'<link href="./asset/css/arabic.css" rel="stylesheet">':'').
-        '<script src="./asset/lib/dataTables.js" type="text/javascript"></script>
-        <script src="./asset/lib/dataTables.bootstrap5.js" type="text/javascript"></script></head><body>';
-        include 'pis_of_page/admin_title.php';
-        echo'<div class="start-page '.$cont.'">';
-    }
-    function initTable($file = 'pis_of_page/table_colume.php', $file2 = 'pis_of_page/part_table.php'){
-        include $file;
-        $this->getView();
-        include $file2;
-        include 'pis_of_page/end_html.php';
-        exit;
-    }
-    function getCount(){
-        return $this->count;
-    }
-    function plusCount(){
-        $this->count+=1;
-    }
-    function loginAdmin(){
+    function loginAdmin($message){
         $_SESSION['userId'] = $this->getId();
         if(isset($this->getFile()[$this->getId()]['Branches']))
             $_SESSION['staticId'] = $this->getId();
@@ -490,6 +532,7 @@ abstract class ModelJson implements InterfaceDataView{
                     break;
                 }
         $this->Language = $this->getObj()['AllNamesLanguage'];
+        $this->showMessage($this->getModelPage()[$message], 'Home');
     }
     static function getRandomKey(){
         return substr(str_shuffle('abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789'), 0, 2) . substr(uniqid(), -6);
@@ -555,14 +598,28 @@ abstract class ModelJson implements InterfaceDataView{
         header('Location:'.$this->getBackPage());
         exit;
     }
-    function showMessage($page = null){
-        $_SESSION['message'] = $this->getModelPage()[$this->getKeysTable()].(ModelJson::getFileName() ==='ChangeLangPost' && $_POST['state'] !== 'branch' && $_POST['state'] !== 'branch2' || ModelJson::getFileName() ==='ChangeLanguagePost'?$this->getModel2()[$_POST['state']][$this->keyId]:'');
+    function showMessage($message, $page = null){
+
+
+        // if(ModelJson::getFileName() ==='ChangeLanguagePost' && $_POST['state'] === 'AllNamesLanguage'||
+        //     ModelJson::getFileName() ==='ChangeLangPost' && $_POST['state'] === 'AllNamesLanguage')
+        //     $this->Language = $this->keyId;
+        // else if(ModelJson::getFileName() === 'BranchChangePost' || ModelJson::getFileName() === 'ChangeLangPost' && $_POST['state'] !== 'Style'){
+        //     $this->MyIdDb = $this->keyId;
+        //     $this->Language = ModelJson::getFileName() === 'ChangeLangPost' && isset($_COOKIE[$this->getId().'AllNamesLanguage'])?$_COOKIE[$this->getId().'AllNamesLanguage']:$this->getObj()['AllNamesLanguage'];
+        // }
+
+
+        // $_SESSION['message'] = $this->getModelPage()[$this->MyMessagePost].
+        // (ModelJson::getFileName() ==='ChangeLangPost' && $_POST['state'] !== 'branch' &&
+        //  $_POST['state'] !== 'branch2' || 
+        //  ModelJson::getFileName() ==='ChangeLanguagePost'
+        //  $this->getModel2()[$_POST['state']][$this->keyId]:'');
+        $_SESSION['message'] = $message;
         header('Location:'.($page??$this->getBackPage()));
         exit;
     }
-    function getStyleFile(){
-        return $this->StyleFile;
-    }
+
     function getActiveBranch(){
         return $this->getModelPage()['ActiveBranch'];
     }
@@ -599,12 +656,6 @@ abstract class ModelJson implements InterfaceDataView{
     function getChangeStyle(){
         return $this->getModelPage()['UsedStyle'];
     }
-    function getMessage(){
-        return $this->MessageServer;
-    }
-    function getType(){
-        return $this->MessageType;
-    }
     function getTitle(){
         return $this->getModelPage()['Title'];
     }
@@ -619,9 +670,6 @@ abstract class ModelJson implements InterfaceDataView{
     }
     function getAllBranches(){
         return $this->getModelPage()['AllBranches'];
-    }
-    function getKeysTable(){
-        return $this->keysTable;
     }
     function getIconByKey($key){
         if($key === 'Home')
@@ -692,9 +740,7 @@ abstract class ModelJson implements InterfaceDataView{
     function getInfoFiltered(){
         return $this->getModelPage()['InfoFiltered'];
     }
-    function getMyMenuApp(){
-        return $this->myMenuApp;
-    }
+
     function getOffcanvas(){
         return $this->getModelPage()['Offcanvas'];
     }
@@ -901,8 +947,10 @@ abstract class ModelJson implements InterfaceDataView{
            $this->showError($this->getInvimage());
     }
     function saveProductTable($idSseion){
-        if(isset($_FILES['avatar']) && is_uploaded_file($_FILES['avatar']['tmp_name']) && is_dir('asset/product/'.$idSseion))
+        if(isset($_FILES['avatar']) && is_uploaded_file($_FILES['avatar']['tmp_name']) && is_dir('asset/product/'.$idSseion)){
+            array_map('unlink', glob('asset/product/'.$idSseion.'/'.$this->keyId.'.*'));
             copy($_FILES['avatar']['tmp_name'], 'asset/product/'.$idSseion.'/'.$this->keyId.'.'.strtolower(pathinfo(basename($_FILES['avatar']['name']), PATHINFO_EXTENSION)));
+        }
         else if(isset($_FILES['avatar']) && is_uploaded_file($_FILES['avatar']['tmp_name']) && is_dir('asset/product')){
             mkdir('asset/product/'.$idSseion);
             copy($_FILES['avatar']['tmp_name'], 'asset/product/'.$idSseion.'/'.$this->keyId.'.'.strtolower(pathinfo(basename($_FILES['avatar']['name']), PATHINFO_EXTENSION)));
@@ -1174,7 +1222,7 @@ abstract class ModelJson implements InterfaceDataView{
     function getHintPassword(){
         return $this->getModelPage()['NewHintPassword'];
     }
-    function makeCreateModalForgetPass($title, $button, $idModel, $index, $myObject, $action){
-        include('all_modal/modal_setting_users_table.php');
-    }
+    // function makeCreateModalForgetPass($title, $button, $idModel, $index, $myObject, $action){
+    //     include('all_modal/modal_setting_users_table.php');
+    // }
 }

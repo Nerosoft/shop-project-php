@@ -2,7 +2,7 @@
 $valueObj = htmlspecialchars($myValue??(is_array($myObject)?json_encode($myObject):$myObject->getObj()), ENT_QUOTES, "UTF-8");
 if($this->getUrlName2() === 'Users' || $this->getUrlName2() === 'Product' || isset($this->getModel2()['MyFlexTables'][$this->getUrlName2()])){
     $idModel = 'editModel'.$index;
-    $this->makeCreateModal($this->getScreenModelEdit(), $this->getButtonModelEdit(), $idModel, $index, $myObject);        
+    $this->callForm($this->getScreenModelEdit(), $this->getButtonModelEdit(), $idModel, $index, $myObject);
 }
 //echo html
 echo($this->getUrlName2() === 'Product' || isset($this->getModel2()['MyFlexTables'][$this->getUrlName2()]))?

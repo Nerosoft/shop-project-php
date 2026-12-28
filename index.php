@@ -1,2 +1,2 @@
 <?php
-require 'auth/table.php';
+require 'Home.php';

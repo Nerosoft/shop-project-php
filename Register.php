@@ -1,2 +1,2 @@
 <?php
-require 'auth/view.php';
+require 'login.php';

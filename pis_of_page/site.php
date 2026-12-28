@@ -1,4 +1,5 @@
 <!-- HERO -->
+<div class="start-page">
 <section class="hero hero-bg d-flex justify-content-center align-items-center">
     <div class="container">
         <div class="row">
@@ -96,6 +97,7 @@ if(isset($this->getModel2()['MyFlexTables']))
     foreach ($this->getModel2()['MyFlexTables'] as $keyabc => $value)
         if(isset($this->getObj()[$keyabc]))
             $this->makeTableSite(array_reverse($this->getObj()[$keyabc]), $this->getModel2()[$keyabc]['LookTable'], $this->getModel2()[$keyabc]['TrendsTable'], 'flextable_part.php', $keyabc);
+
 ?>
 
 <!-- TESTIMONIAL -->
