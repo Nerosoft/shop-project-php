@@ -74,7 +74,6 @@ abstract class Controller extends ModelJson implements InterfaceDataView{
         }
         $this->myMenuApp['Logout'] = $this->getModelPage()['Logout'];
     }
-
     function showPage(){
         $this->initMenu();
         echo <<<HTML
