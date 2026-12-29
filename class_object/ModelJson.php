@@ -1,12 +1,7 @@
 <?php
 session_start();
-//make short condition for createModel and editModal
-//make check box select branch inside language style form
-//make id inside construct
-//make message inside show message fun
-//make fun save modal and call show message delete inside function
-//delete table form json and setup project
-//design design
+//solve edit language and edit style or cancel edit style and language
+//copy all method for view inside controller class 
 class ModelJson{
     private $File;
     private $IdPage;
@@ -599,22 +594,6 @@ class ModelJson{
         exit;
     }
     function showMessage($message, $page = null){
-
-
-        // if(ModelJson::getFileName() ==='ChangeLanguagePost' && $_POST['state'] === 'AllNamesLanguage'||
-        //     ModelJson::getFileName() ==='ChangeLangPost' && $_POST['state'] === 'AllNamesLanguage')
-        //     $this->Language = $this->keyId;
-        // else if(ModelJson::getFileName() === 'BranchChangePost' || ModelJson::getFileName() === 'ChangeLangPost' && $_POST['state'] !== 'Style'){
-        //     $this->MyIdDb = $this->keyId;
-        //     $this->Language = ModelJson::getFileName() === 'ChangeLangPost' && isset($_COOKIE[$this->getId().'AllNamesLanguage'])?$_COOKIE[$this->getId().'AllNamesLanguage']:$this->getObj()['AllNamesLanguage'];
-        // }
-
-
-        // $_SESSION['message'] = $this->getModelPage()[$this->MyMessagePost].
-        // (ModelJson::getFileName() ==='ChangeLangPost' && $_POST['state'] !== 'branch' &&
-        //  $_POST['state'] !== 'branch2' || 
-        //  ModelJson::getFileName() ==='ChangeLanguagePost'
-        //  $this->getModel2()[$_POST['state']][$this->keyId]:'');
         $_SESSION['message'] = $message;
         header('Location:'.($page??$this->getBackPage()));
         exit;

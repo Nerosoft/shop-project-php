@@ -37,11 +37,8 @@ abstract class Controller extends ModelJson implements InterfaceDataView{
     }
     function __construct($myId = null, $keys = null){
         parent::__construct($myId);
-        if(ModelJson::getFileName() !== "Login" && ModelJson::getFileName() !== "Register"){
+        if(ModelJson::getFileName() !== "Login" && ModelJson::getFileName() !== "Register")
             $this->keys = $keys;
-            $this->Table = $this->getModel2()['Table'];
-        }
-        
         $this->StyleFile = isset($_COOKIE[$this->getId().'Style']) && !isset($_SESSION['userId'])?$_COOKIE[$this->getId().'Style']:$this->getObj()['Style'];
         $this->MyDirection = $this->getModel2()['direction']['dir'];
         $this->MyMessageServer = $_SESSION['error']??($_SESSION['message']??$this->getModelPage()['LoadMessage']);
@@ -87,10 +84,13 @@ abstract class Controller extends ModelJson implements InterfaceDataView{
         $this->showPage2();
     }
     function initMenu(){
+        $this->Table = $this->getModel2()['Table'];
         foreach (array_keys($this->getModel2()) as $key2 => $table)
             if(ModelJson::getFileName() === 'Site' && $table === 'Site' && isset($this->getModel2()['MyFlexTables']))
-                foreach ($this->getModel2()['MyFlexTables'] as $key => $value)
-                    $this->myMenuApp[$key] = $value;
+                foreach ($this->getModel2()['MyFlexTables'] as $key => $value){
+                    if(isset($this->getObj()[$key]))
+                        $this->myMenuApp[$key] = $value;
+                }
             else if(isset($_SESSION['userId']) && ModelJson::getFileName() !== 'ChangeLanguage' && ModelJson::getFileName() !== 'SystemLang' && $table === 'MyFlexTables' && isset($this->getModel2()['MyFlexTables']))
                 $this->myMenuApp['MyFlexTables'] = array($this->getModelPage()['MyFlexTables'], ...$this->getModel2()['MyFlexTables']);
             else if(isset($_SESSION['userId']) && $table === 'Home'||
