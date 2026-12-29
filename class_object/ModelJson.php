@@ -1,7 +1,8 @@
 <?php
 session_start();
 //solve edit language and edit style or cancel edit style and language
-//copy all method for view inside controller class 
+//copy all method for view inside controller class
+//make menu like table inside json 
 class ModelJson{
     private $File;
     private $IdPage;
