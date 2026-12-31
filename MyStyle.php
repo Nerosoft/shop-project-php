@@ -1,5 +1,5 @@
 <?php
-require 'auth/view.php';
+require 'pis_of_page/view.php';
 class MyView extends ModelJson implements InterfaceDataView{
     function getKeysTable(){
         return MyLanguage::getKeysObject();
@@ -13,4 +13,4 @@ class MyView extends ModelJson implements InterfaceDataView{
         echo '</tbody></table></div>';
     }
 }
-require 'auth/init.php';
+require 'pis_of_page/init.php';

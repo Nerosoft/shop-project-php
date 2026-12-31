@@ -1,6 +1,6 @@
 <?php
 require 'class_object/CustomTable.php';
-require 'auth/view.php';
+require 'pis_of_page/view.php';
 class MyView extends ModelJson implements InterfaceDataView{
     function getKeysTable(){
         return CustomTable::getKeysObject();
@@ -80,4 +80,4 @@ class MyView extends ModelJson implements InterfaceDataView{
             
     }
 }
-require 'auth/init.php';
+require 'pis_of_page/init.php';

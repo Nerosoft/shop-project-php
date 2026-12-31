@@ -1,6 +1,6 @@
 <?php
 require 'class_object/ProductValue.php';
-require 'auth/view.php';
+require 'pis_of_page/view.php';
 class MyView extends ModelJson implements InterfaceDataView{
     function __construct($myId){
         parent::__construct($myId);
@@ -127,4 +127,4 @@ class MyView extends ModelJson implements InterfaceDataView{
         return $this->getModelPage()['TitleHome'];
     }
 }
-require 'auth/init.php';
+require 'pis_of_page/init.php';

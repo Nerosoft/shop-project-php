@@ -1,6 +1,6 @@
 <?php
-require 'auth/view.php';
-// require 'auth/test_session2.php';
+require 'pis_of_page/view.php';
+// require 'pis_of_page/test_session2.php';
 class MyView extends ModelJson implements InterfaceDataView{
     function getKeysTable(){
         return Branch::getKeysObject();
@@ -124,4 +124,4 @@ class MyView extends ModelJson implements InterfaceDataView{
         return $this->BranchPhone;
     }
 }
-require 'auth/init.php';
+require 'pis_of_page/init.php';

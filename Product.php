@@ -1,6 +1,6 @@
 <?php
 require 'class_object/ProductValue.php';
-require 'auth/view.php';
+require 'pis_of_page/view.php';
 class MyView extends ModelJson implements InterfaceDataView{
     function getKeysTable(){
         return ProductValue::getKeysObject();
@@ -53,4 +53,4 @@ class MyView extends ModelJson implements InterfaceDataView{
         return $this->getModelPage()['HintCategory'];
     }
 }
-require 'auth/init.php';
+require 'pis_of_page/init.php';

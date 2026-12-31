@@ -1,5 +1,5 @@
 <?php
-require 'auth/view.php';
+require 'pis_of_page/view.php';
 class MyView extends ModelJson implements InterfaceDataView{
     function __construct($MyId){
         parent::__construct($MyId);
@@ -95,4 +95,4 @@ class MyView extends ModelJson implements InterfaceDataView{
         return $this->getModelPage()['WordHint'];
     }
 }
-require 'auth/init.php';
+require 'pis_of_page/init.php';

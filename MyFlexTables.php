@@ -1,5 +1,5 @@
 <?php
-require 'auth/view.php';
+require 'pis_of_page/view.php';
 class MyView extends ModelJson implements InterfaceDataView{
     function getKeysTable(){
         return array('TableProductImage', ...array_keys($this->getModel2()[$this->getUrlName2()]['TableHead']));
