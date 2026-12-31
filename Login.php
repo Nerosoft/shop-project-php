@@ -46,12 +46,11 @@ class MyView extends ModelJson implements InterfaceDataView{
                         <h4>
             HTML;
             include 'pis_of_page/button_langstylebranch.php';
-            $actionUrl = $this->getUrlName2() === "Login"?"LoginPost":"RegisterPost";
             echo<<<HTML
                 <a href="./site" class="navbar-brand fa fa-truck fa-2x pointer icon_modal"></a>
                 </h4>
                     <h4>{$this->getTitleForm()}</h4>
-                <form method='POST' action="{$actionUrl}">
+                <form method='POST' action="{$this->getUrlName2()}Post">
             HTML;
             include "all_modal/login_register_input.php";
             if($this->getUrlName2() === "Register"){
