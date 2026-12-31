@@ -2,11 +2,8 @@
 require 'pis_of_page/view.php';
 class MyView extends ModelJson implements InterfaceDataView{
     function __construct($MyId){
-        parent::__construct($MyId);
+        parent::__construct($MyId, MyLanguage::getKeysObject());
         $this->initMenuSettingLang();
-    }
-    function getKeysTable(){
-        return MyLanguage::getKeysObject();
     }
     function getView(){
         $title = $this->getScreenModelCreate();

@@ -1,8 +1,8 @@
 <?php
 require 'pis_of_page/view.php';
 class MyView extends ModelJson implements InterfaceDataView{
-    function getKeysTable(){
-        return MyLanguage::getKeysObject();
+    function __construct($idPage){
+        parent::__construct($idPage, MyLanguage::getKeysObject());
     }
     function getView(){
         echo '<div class="start-page container">';

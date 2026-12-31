@@ -2,8 +2,8 @@
 require 'class_object/CustomTable.php';
 require 'pis_of_page/view.php';
 class MyView extends ModelJson implements InterfaceDataView{
-    function getKeysTable(){
-        return CustomTable::getKeysObject();
+    function __construct($idPage){
+        parent::__construct($idPage, CustomTable::getKeysObject());
     }
     function getView(){
         $title = $this->getScreenModelCreate();

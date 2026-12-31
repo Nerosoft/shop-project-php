@@ -3,16 +3,12 @@ require 'class_object/ProductValue.php';
 require 'pis_of_page/view.php';
 class MyView extends ModelJson implements InterfaceDataView{
     function __construct($myId){
-        parent::__construct($myId);
+        parent::__construct($myId, ProductValue::getKeysObject());
         $this->myMenuApp = $this->getModelPage()['AllMenu'];
         echo '<link rel="stylesheet" href="./asset/css/aos.css">
         <link rel="stylesheet" href="./asset/css/owl.carousel.min.css">
         <link rel="stylesheet" href="./asset/css/owl.theme.default.min.css">
         <link rel="stylesheet" href="./asset/css/templatemo-digital-trend.css">';
-    }
-    function getKeysTable2($pram = null){
-        return isset($pram)?array('TableProductImage', ...array_keys($this->getModel2()[$pram]['TableHead'])):
-        ProductValue::getKeysObject();
     }
     function makeTableSite($vlaueTable, $look, $trends, $path = 'product_part.php', $keyabc = null){
         echo '<section class="table section-padding" id="'.($keyabc??'product').'">';

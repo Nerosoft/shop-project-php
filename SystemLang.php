@@ -2,11 +2,8 @@
 require 'pis_of_page/view.php';
 class MyView extends ModelJson implements InterfaceDataView{
     function __construct($MyId){
-        parent::__construct($MyId);
+        parent::__construct($MyId, !(isset($_GET['lang']) && isset($_GET['table']))?array('LanguageName', 'LanguageValue'):array('LanguageValue'));
         $this->initMenuSettingLang();
-    }
-    function getKeysTable(){
-        return !(isset($_GET['lang']) && isset($_GET['table']))?array('LanguageName', 'LanguageValue'):array('LanguageValue');
     }
     function getView(){
         echo '<div class="start-page container">';

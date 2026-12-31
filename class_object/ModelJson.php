@@ -13,6 +13,7 @@ class ModelJson{
     public $myMenuApp;
     public $count = 1;
     public $keys;
+    private $keysObj;
     function getCount(){
         return $this->count;
     }
@@ -34,10 +35,7 @@ class ModelJson{
     function getMyDirection(){
         return $this->MyDirection;
     }
-    function getKeysTable(){
-        return $this->keys;
-    }
-        function initMenuSettingLang(){
+    function initMenuSettingLang(){
         $this->myMenuApp = array();
         foreach ($this->getModel2()['AllNamesLanguage'] as $key => $value){
             $this->myMenuApp[$key] = array($value);
@@ -268,7 +266,10 @@ class ModelJson{
         unset($keys['direction'], $keys['AllNamesLanguage'], $keys['Style'], $keys['MyFlexTables'], $keys['Login'], $keys['Register']);
         return array_keys($keys);
     }
-    function __construct($keyPost = null){
+    function getKeysTable(){
+        return $this->keysObj;
+    }
+    function __construct($keyPost = null, $keysObj = null){
         //receve message from constractor felexbalty change key message for all action
         $this->File = json_decode(file_get_contents('data.json'), true);
         $this->IdPage = $keyPost??($_GET['id']??ModelJson::getFileName());
@@ -392,6 +393,8 @@ class ModelJson{
             exit;
         }
         else if($_SERVER["REQUEST_METHOD"] === "GET"){
+            if(ModelJson::getFileName() !== "Register" && ModelJson::getFileName() !== "Login")
+                $this->keysObj = $keysObj;
             $this->StyleFile = isset($_COOKIE[$this->getId().'Style']) && !isset($_SESSION['userId'])?$_COOKIE[$this->getId().'Style']:$this->getObj()['Style'];
             $this->MyDirection = $this->getModel2()['direction']['dir'];
             $this->MyMessageServer = $_SESSION['error']??($_SESSION['message']??$this->getModelPage()['LoadMessage']);

@@ -2,8 +2,8 @@
 require 'class_object/Users.php';
 require 'pis_of_page/view.php';
 class MyView extends ModelJson implements InterfaceDataView{
-    function getKeysTable(){
-        return Users::getKeysObject();
+    function __construct($idPage){
+        parent::__construct($idPage, Users::getKeysObject());
     }
     function callForm($title, $button, $idModel = 'createModel', $index = null, $myObject = null){
         $action = 'SettingUsersCreatePost.php';

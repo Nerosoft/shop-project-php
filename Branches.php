@@ -2,8 +2,8 @@
 require 'pis_of_page/view.php';
 // require 'pis_of_page/test_session2.php';
 class MyView extends ModelJson implements InterfaceDataView{
-    function getKeysTable(){
-        return Branch::getKeysObject();
+    function __construct($idPage){
+        parent::__construct($idPage, Branch::getKeysObject());
     }
     function getFlexTable(){
         return $this->getModelPage()['FlexTable'];

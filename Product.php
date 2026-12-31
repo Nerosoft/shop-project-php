@@ -2,8 +2,8 @@
 require 'class_object/ProductValue.php';
 require 'pis_of_page/view.php';
 class MyView extends ModelJson implements InterfaceDataView{
-    function getKeysTable(){
-        return ProductValue::getKeysObject();
+    function __construct($idPage){
+        parent::__construct($idPage, ProductValue::getKeysObject());
     }
     function callForm($title, $button, $idModel = 'createModel', $index = null, $myObject = null){
         $action = 'ProductCreatePost.php';

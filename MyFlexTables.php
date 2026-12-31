@@ -1,12 +1,6 @@
 <?php
 require 'pis_of_page/view.php';
 class MyView extends ModelJson implements InterfaceDataView{
-    function getKeysTable(){
-        return array('TableProductImage', ...array_keys($this->getModel2()[$this->getUrlName2()]['TableHead']));
-    }
-    function getTableHead(){
-        return $this->getModelPage()['TableHead'];
-    }
     function getView(){
         if(isset($this->getObj()[$this->getUrlName2()]))
             foreach (array_reverse($this->getObj()[$this->getUrlName2()]) as $index => $myObject) {
