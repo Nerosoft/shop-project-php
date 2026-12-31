@@ -1,9 +1,9 @@
 <?php
 require 'class_object/Users.php';
 require 'auth/view.php';
-class MyView extends Controller{
-    function __construct($MyId){
-        parent::__construct($MyId, Users::getKeysObject());
+class MyView extends ModelJson implements InterfaceDataView{
+    function getKeysTable(){
+        return Users::getKeysObject();
     }
     function callForm($title, $button, $idModel = 'createModel', $index = null, $myObject = null){
         $action = 'SettingUsersCreatePost.php';

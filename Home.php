@@ -1,9 +1,9 @@
 <?php
 require 'class_object/CustomTable.php';
 require 'auth/view.php';
-class MyView extends Controller{
-    function __construct($MyId){
-        parent::__construct($MyId, CustomTable::getKeysObject());
+class MyView extends ModelJson implements InterfaceDataView{
+    function getKeysTable(){
+        return CustomTable::getKeysObject();
     }
     function getView(){
         $title = $this->getScreenModelCreate();

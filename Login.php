@@ -1,6 +1,6 @@
 <?php
 require 'auth/view.php';
-class MyView extends Controller{
+class MyView extends ModelJson implements InterfaceDataView{
         //for register
         function getLabelConfirmPassword(){
             return $this->getModelPage()['LabelConfirmPassword'];

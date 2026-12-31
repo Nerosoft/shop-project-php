@@ -1,9 +1,9 @@
 <?php
 require 'class_object/ProductValue.php';
 require 'auth/view.php';
-class MyView extends Controller{
-    function __construct($MyId){
-        parent::__construct($MyId, ProductValue::getKeysObject());
+class MyView extends ModelJson implements InterfaceDataView{
+    function getKeysTable(){
+        return ProductValue::getKeysObject();
     }
     function callForm($title, $button, $idModel = 'createModel', $index = null, $myObject = null){
         $action = 'ProductCreatePost.php';

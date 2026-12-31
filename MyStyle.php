@@ -1,8 +1,8 @@
 <?php
 require 'auth/view.php';
-class MyView extends Controller{
-    function __construct($MyId){
-        parent::__construct($MyId, MyLanguage::getKeysObject());
+class MyView extends ModelJson implements InterfaceDataView{
+    function getKeysTable(){
+        return MyLanguage::getKeysObject();
     }
     function getView(){
         echo '<div class="start-page container">';

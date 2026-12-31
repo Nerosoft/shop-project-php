@@ -1,11 +1,11 @@
 <?php
 require 'auth/view.php';
 // require 'auth/test_session2.php';
-class MyView extends Controller{
-    function __construct($myId){
-        parent::__construct($myId, Branch::getKeysObject());
+class MyView extends ModelJson implements InterfaceDataView{
+    function getKeysTable(){
+        return Branch::getKeysObject();
     }
-     function getFlexTable(){
+    function getFlexTable(){
         return $this->getModelPage()['FlexTable'];
     }
     function getSettingAccounts(){

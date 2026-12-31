@@ -1,9 +1,12 @@
 <?php
 require 'auth/view.php';
-class MyView extends Controller{
+class MyView extends ModelJson implements InterfaceDataView{
     function __construct($MyId){
-        parent::__construct($MyId, MyLanguage::getKeysObject());
+        parent::__construct($MyId);
         $this->initMenuSettingLang();
+    }
+    function getKeysTable(){
+        return MyLanguage::getKeysObject();
     }
     function getView(){
         $title = $this->getScreenModelCreate();
